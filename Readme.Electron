@@ -1,0 +1,426 @@
+# Electron.js Complete Notes
+
+## 1. Electron Kya Hai?
+
+Electron ek open-source JavaScript framework hai jo HTML, CSS aur JavaScript ki madad se Desktop Applications banane ke liye use hota hai.
+
+Formula:
+
+Electron = Chromium + Node.js
+
+Chromium:
+
+* HTML Render
+* CSS Render
+* JavaScript Run
+
+Node.js:
+
+* File System Access
+* OS Access
+* Process Management
+* Backend Features
+
+Examples of Electron Apps:
+
+* VS Code
+* Discord
+* Slack
+* Postman
+* Cursor
+
+---
+
+## 2. Electron Kyu Use Karte Hai?
+
+Advantages:
+
+* Cross Platform (Windows, Mac, Linux)
+* HTML/CSS/JS se Desktop App
+* Fast Development
+* Large Community
+* Easy Learning Curve
+
+Disadvantages:
+
+* RAM Usage Zyada
+* App Size Badi Hoti Hai
+
+---
+
+## 3. Electron Install Kaise Kare?
+
+### Step 1
+
+npm init -y
+
+### Step 2
+
+npm install electron
+
+### Step 3
+
+package.json
+
+{
+"main": "main.js",
+"scripts": {
+"start": "electron ."
+}
+}
+
+### Step 4
+
+Run
+
+npm start
+
+---
+
+## 4. Electron Architecture
+
+Electron
+
+├── Main Process
+
+├── Preload
+
+└── Renderer Process
+
+### Main Process
+
+File:
+
+main.js
+
+Responsibilities:
+
+* Window Creation
+* App Lifecycle
+* Global Shortcuts
+* Notifications
+* Tray
+* OS Interaction
+
+### Renderer Process
+
+Files:
+
+* index.html
+* style.css
+* renderer.js
+
+Responsibilities:
+
+* User Interface
+* Buttons
+* Inputs
+* DOM Manipulation
+
+### Preload
+
+Bridge Between:
+
+Renderer ↔ Main Process
+
+Used For:
+
+* Secure Communication
+* Exposing Safe APIs
+
+---
+
+## 5. BrowserWindow
+
+Desktop Window Create Karne Ke Liye Use Hota Hai.
+
+Example:
+
+const win = new BrowserWindow({
+width: 800,
+height: 600
+});
+
+Common Options:
+
+width
+height
+frame
+transparent
+alwaysOnTop
+resizable
+
+---
+
+## 6. Important Electron Functions
+
+### app
+
+Application Control
+
+app.whenReady()
+
+Runs after Electron starts.
+
+Example:
+
+app.whenReady().then(() => {
+console.log("App Started");
+});
+
+---
+
+### BrowserWindow
+
+Window Create
+
+const win = new BrowserWindow({
+width: 800,
+height: 600
+});
+
+---
+
+### loadFile()
+
+HTML File Load
+
+win.loadFile("index.html");
+
+---
+
+### loadURL()
+
+Website Load
+
+win.loadURL("https://github.com");
+
+---
+
+### show()
+
+Window Show
+
+win.show();
+
+---
+
+### hide()
+
+Window Hide
+
+win.hide();
+
+---
+
+### close()
+
+Window Close
+
+win.close();
+
+---
+
+### focus()
+
+Window Active
+
+win.focus();
+
+---
+
+### minimize()
+
+Taskbar Me Send
+
+win.minimize();
+
+---
+
+### maximize()
+
+Fullscreen
+
+win.maximize();
+
+---
+
+### globalShortcut
+
+Keyboard Shortcut
+
+globalShortcut.register(
+"Ctrl+Shift+P",
+() => {
+win.show();
+}
+);
+
+---
+
+### ipcMain
+
+Receive Message
+
+ipcMain.on(
+"hide-window",
+() => {
+win.hide();
+}
+);
+
+---
+
+### ipcRenderer
+
+Send Message
+
+ipcRenderer.send(
+"hide-window"
+);
+
+---
+
+### app.quit()
+
+App Band
+
+app.quit();
+
+---
+
+### app.setLoginItemSettings()
+
+Windows Startup
+
+app.setLoginItemSettings({
+openAtLogin: true
+});
+
+---
+
+### Notification
+
+Desktop Notification
+
+new Notification({
+title: "PREM AI",
+body: "Hello Prem"
+}).show();
+
+---
+
+### Tray
+
+System Tray Icon
+
+const tray =
+new Tray("icon.png");
+
+---
+
+### shell
+
+Browser/File Open
+
+shell.openExternal(
+"https://github.com"
+);
+
+---
+
+## 7. nodeIntegration
+
+webPreferences: {
+nodeIntegration: true
+}
+
+Purpose:
+
+Renderer Process ko Node.js APIs access karne deta hai.
+
+Example:
+
+const fs = require("fs");
+
+Modern Electron Applications:
+
+nodeIntegration: false
+
+contextIsolation: true
+
+preload.js use karte hain.
+
+---
+
+## 8. Electron App Start Flow
+
+User
+
+↓
+
+npm start
+
+↓
+
+main.js
+
+↓
+
+app.whenReady()
+
+↓
+
+createWindow()
+
+↓
+
+BrowserWindow
+
+↓
+
+loadFile()
+
+↓
+
+index.html
+
+↓
+
+renderer.js
+
+↓
+
+UI Display
+
+---
+
+## 9. Interview / Viva Questions
+
+Q. Electron Kya Hai?
+
+Electron ek open-source framework hai jo Chromium aur Node.js ka use karke HTML, CSS aur JavaScript se cross-platform desktop applications banata hai.
+
+Q. Electron Kis Language Ka Framework Hai?
+
+JavaScript Framework.
+
+Q. BrowserWindow Kya Hai?
+
+Desktop Window Create Karne Ke Liye Use Hota Hai.
+
+Q. Main Process Kya Hai?
+
+Application Control Aur OS Interaction Handle Karta Hai.
+
+Q. Renderer Process Kya Hai?
+
+UI Aur User Interaction Handle Karta Hai.
+
+Q. Electron Ka Sabse Bada Advantage?
+
+Web Technologies Se Desktop Apps Banana.
+
+Q. Electron Ka Sabse Bada Disadvantage?
+
+RAM Aur Storage Usage Zyada Hona.
